@@ -82,7 +82,8 @@
                       <a v-for="(social, index) in book.socials" :key="index" 
                          :href="social.link" target="_blank" 
                          class="w-10 h-10 bg-gray-100 hover:bg-indigo-600 text-gray-600 hover:text-white rounded-lg flex items-center justify-center transition-all duration-300 transform hover:scale-110 touch-target">
-                        <i :class="social.icon" class="text-lg"></i>
+                        <i v-if="isFontAwesomeIcon(social.icon)" :class="social.icon" class="text-lg"></i>
+                        <Icon v-else-if="social.icon" :icon="social.icon" class="text-lg" />
                       </a>
                     </div>
                   </div>
@@ -217,6 +218,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { Icon } from '@iconify/vue'
 
 const emit = defineEmits(['close'])
 
@@ -232,6 +234,8 @@ const props = defineProps({
 })
 
 const currentImageIndex = ref(0)
+
+const isFontAwesomeIcon = (icon) => typeof icon === 'string' && /(^(fa[srbltdk]?|fab)\s)|(^fa-)/.test(icon)
 
 const processedImages = computed(() => {
   if (!props.book.images || props.book.images.length === 0) return []

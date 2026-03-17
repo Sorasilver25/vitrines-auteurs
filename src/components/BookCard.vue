@@ -110,7 +110,8 @@
                  :href="social.link" target="_blank" 
                  class="w-8 h-8 bg-gray-100 hover:bg-indigo-600 text-gray-600 hover:text-white rounded-lg flex items-center justify-center transition-all duration-300 transform hover:scale-110 touch-target"
                  @click.stop>
-                <i :class="social.icon" class="text-sm"></i>
+                <i v-if="isFontAwesomeIcon(social.icon)" :class="social.icon" class="text-sm"></i>
+                <Icon v-else-if="social.icon" :icon="social.icon" class="text-sm" />
               </a>
             </div>
           </div>
@@ -122,6 +123,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { Icon } from '@iconify/vue'
 
 const emit = defineEmits(['openDetail'])
 
@@ -139,6 +141,8 @@ const props = defineProps({
 })
 
 const currentImageIndex = ref(0)
+
+const isFontAwesomeIcon = (icon) => typeof icon === 'string' && /(^(fa[srbltdk]?|fab)\s)|(^fa-)/.test(icon)
 
 // Traitement des images avec gestion d'erreur
 const processedImages = computed(() => {
